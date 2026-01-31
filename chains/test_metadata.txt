@@ -1,0 +1,54 @@
+1. Table: users
+Description: This table serves as the central repository for employee information within the organization. It contains personal details, employment status, and links to the department they belong to.
+
+Column Names:
+
+user_id (Primary Key)
+
+first_name
+
+last_name
+
+email
+
+phone_number
+
+hire_date
+
+job_title
+
+department_id (Foreign Key referencing departments)
+
+is_active
+---
+2. Table: departments
+Description: This table defines the organizational structure by listing the various distinct business units or teams. It is used to group users and track organizational hierarchy.
+
+Column Names:
+
+department_id (Primary Key)
+
+department_name
+
+manager_id (Foreign Key referencing users - the head of the department)
+
+location
+
+budget_code
+---
+3. Table: salaries
+Description: This table tracks compensation history. It allows for the storage of current salary data as well as historical records of raises and salary changes for every employee over time.
+
+Column Names:
+
+salary_id (Primary Key)
+
+user_id (Foreign Key referencing users)
+
+amount
+
+currency
+
+effective_start_date
+
+effective_end_date (NULL indicates the current active salary)

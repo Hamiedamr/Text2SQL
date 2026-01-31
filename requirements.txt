@@ -1,0 +1,9 @@
+langchain
+langchain-community
+langchain-ollama
+langchain-qdrant
+langgraph
+langgraph-checkpoint-sqlite
+qdrant-client
+pydantic
+pydantic-settings
