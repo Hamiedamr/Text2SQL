@@ -4,15 +4,14 @@ Target module to extract user intent from user query using refernce info about t
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
-from langchain_core.output_parsers import StrOutputParser
-
+from .utils import UserIntentOutput
 """
 Takes user query and reference database info to extract user intent
 """
 
 class UserIntentChain:
     def __init__(self, model_name: str):
-        self.llm = ChatOllama(model=model_name)
+        self.llm = ChatOllama(model=model_name).with_structured_output(UserIntentOutput)
         self.prompt = ChatPromptTemplate.from_template(
             "Given the following database information:\n"
             "{db_info}\n\n"
@@ -22,11 +21,11 @@ class UserIntentChain:
         )
 
     def extract_intent(self, user_query: str) -> str:
-        chain = self.prompt | self.llm | StrOutputParser()
+        chain = self.prompt | self.llm
         return chain.invoke({"db_info": self.__get_db_info(), "user_query": user_query})
     
     def __get_db_info(self) -> str:
         # Placeholder method to get database info
-        with open("./data/test_metadata.txt", "r") as file:
+        with open("app/chains/test_metadata.txt", "r") as file:
             return file.read()
 
